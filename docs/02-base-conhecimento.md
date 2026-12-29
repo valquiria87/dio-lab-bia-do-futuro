@@ -55,3 +55,97 @@ Padrão detectado nas transações de dezembro:
 - 4 compras online depois das 22h, somando R$ 879,79
 - Gastos pequenos entram por voz; mercado entra por foto da nota
 ```
+
+---
+
+## Checklist de Desenvolvimento — Base de Conhecimento SoLis
+
+A base de conhecimento da SoLis é maior que os dados de uma pessoa. Este checklist é o mapa do produto inteiro, com o estado real de cada item nesta entrega: marcado é o que já existe no repositório, desmarcado é próximo passo — sem fingir prontidão.
+
+### 1. Conhecimento financeiro
+
+- [x] Criar documento de educação financeira. → `docs/conhecimento-financeiro.md`
+- [x] Documentar conceitos de receitas, despesas e orçamento.
+- [x] Incluir conteúdos sobre dívidas, juros e crédito.
+- [x] Incluir planejamento financeiro e metas.
+- [x] Utilizar fontes oficiais brasileiras. → fontes nomeadas no documento, com URL; valores só entram com data de consulta.
+
+### 2. Conhecimento comportamental
+
+- [x] Criar documento sobre acessibilidade cognitiva. → `docs/conhecimento-comportamental.md`
+- [x] Pesquisar funções executivas e memória de trabalho.
+- [x] Documentar dificuldades de iniciação e conclusão de tarefas.
+- [x] Incluir estratégias para redução de impulsividade.
+- [x] Desenvolver orientações de comunicação acolhedora e sem julgamentos.
+- [x] Considerar diferentes perfis neurodivergentes.
+
+### 3. Dados individuais dos usuários
+
+- [x] Criar base de dados com usuários fictícios. → Marina, em `data/perfil_pessoa.json`
+- [x] Estruturar cadastro de receitas e despesas. → `data/transacoes.csv`
+- [x] Estruturar compromissos e vencimentos. → `vencimentos_fixos` no perfil
+- [x] Criar cadastro de metas financeiras. → `metas` no perfil, com valor guardado
+- [x] Armazenar preferências de comunicação. → modo preferido, gargalos e preferências no perfil
+- [ ] Implementar proteção e isolamento dos dados pessoais. → próximo passo: cada pessoa só acessa a própria base; neste protótipo os dados são fictícios e locais.
+
+### 4. Catálogo de produtos financeiros
+
+- [ ] Cadastrar contas bancárias e digitais.
+- [ ] Cadastrar cartões de crédito.
+- [ ] Cadastrar empréstimos.
+- [ ] Cadastrar financiamentos.
+- [ ] Cadastrar investimentos.
+- [ ] Cadastrar seguros.
+- [ ] Cadastrar previdência privada.
+- [ ] Registrar taxas, tarifas, custos e requisitos.
+- [ ] Registrar benefícios, riscos e limitações.
+- [ ] Identificar instituições responsáveis.
+
+> Estrutura definida, catálogo ainda não populado: nenhum produto entra sem fonte oficial, URL e data de consulta. Inventar taxa para "completar a tabela" é exatamente a alucinação que a SoLis existe para evitar.
+
+### 5. Fontes oficiais
+
+- [x] Integrar informações do Banco Central. → fonte nomeada e referenciada; integração automática é próximo passo.
+- [x] Integrar informações da CVM. → idem.
+- [x] Integrar informações da SUSEP. → idem.
+- [x] Integrar informações da B3. → idem.
+- [x] Integrar informações do Tesouro Direto. → idem.
+- [ ] Cadastrar fontes oficiais das instituições financeiras.
+- [x] Registrar URLs, datas de consulta e referências. → regra adotada: todo dado externo carrega URL e data.
+
+### 6. Atualização dos produtos
+
+- [ ] Criar rotina de atualização periódica.
+- [ ] Implementar consulta às fontes oficiais sob demanda.
+- [ ] Registrar histórico de alterações.
+- [ ] Identificar produtos descontinuados.
+- [ ] Identificar informações vencidas ou desatualizadas.
+- [ ] Implementar estados de confiabilidade dos dados.
+
+> Desenho: cada item do catálogo carrega data de consulta e estado de confiabilidade (atual, vencendo, vencido). Dado vencido não é citado como fato — a SoLis diz que precisa conferir.
+
+### 7. Segurança e prevenção de alucinações
+
+- [ ] Implementar recuperação de informações por RAG. → próximo passo; neste protótipo o contexto é montado direto dos arquivos.
+- [x] Exigir fontes verificáveis para informações sobre produtos.
+- [x] Diferenciar fatos, cálculos, estimativas e sugestões.
+- [x] Impedir respostas baseadas em informações inexistentes. → regra dura do system prompt, etapa 3.
+- [x] Implementar confirmação de dados ambíguos. → a SoLis confirma antes de registrar quando o valor ou a descrição são ambíguos.
+- [ ] Garantir isolamento dos dados dos usuários.
+- [ ] Implementar controle de acesso e proteção de informações.
+
+### 8. Testes e validação
+
+- [ ] Criar perguntas de teste financeiro.
+- [ ] Testar respostas com informações incompletas.
+- [ ] Testar identificação de dados desatualizados.
+- [ ] Testar comparação de produtos.
+- [ ] Testar cálculos financeiros.
+- [ ] Testar comportamento diante de informações desconhecidas.
+- [ ] Documentar resultados e corrigir falhas.
+
+> Estes itens são a etapa 5 do desafio (avaliação e métricas) e serão executados sobre o protótipo da etapa 4, com resultados reais registrados.
+
+### Resultado esperado
+
+Uma base de conhecimento confiável, organizada, atualizável e segura, capaz de fornecer informações financeiras e comportamentais à agente SoLis, permitindo respostas personalizadas, fundamentadas e sem informações inventadas.
