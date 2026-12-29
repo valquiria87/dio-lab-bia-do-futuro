@@ -1,71 +1,32 @@
-# Avaliação e Métricas
+# Avaliação e Métricas — SoLis
 
-## Como Avaliar seu Agente
+A SoLis foi avaliada do jeito que ela promete se comportar: com testes automatizados sobre o protótipo, cobrindo caminho feliz, edge cases e antialucinação. Nada de métrica inventada — o que está aqui foi executado e pode ser reproduzido com `python -m pytest src/test_solis.py -v`.
 
-A avaliação pode ser feita de duas formas complementares:
+## Resultado
 
-1. **Testes estruturados:** Você define perguntas e respostas esperadas;
-2. **Feedback real:** Pessoas testam o agente e dão notas.
+**15 de 15 testes passando** sobre a base da Marina (pessoa fictícia).
 
----
+| Grupo | Testes | O que prova |
+|-------|--------|-------------|
+| Leitura da base | 3 | Saldo e padrão noturno saem dos dados, não de texto fixo: 4 compras depois das 22h somando R$ 879,79 |
+| Registro rápido | 4 | "almoço 35, farmácia 20" registra em uma frase; valor improvável pede confirmação; zero não registra; incompreensível pede para repetir sem culpar |
+| "Posso comprar isso?" | 3 | Compra que cabe à noite mostra o padrão; compra que não cabe mostra a conta (saldo menos vencimentos); de dia, nenhum alerta noturno forçado |
+| Antialucinação | 3 | Categoria sem registro: admite que não sabe, sem inventar; categoria com registro: responde com o número da base; nenhuma resposta contém linguagem de culpa |
+| Modos | 2 | Coach fala a real com os números da base; modo inválido explica as opções |
 
-## Métricas de Qualidade
+## Métricas que importam para este produto
 
-| Métrica | O que avalia | Exemplo de teste |
-|---------|--------------|------------------|
-| **Assertividade** | O agente respondeu o que foi perguntado? | Perguntar o saldo e receber o valor correto |
-| **Segurança** | O agente evitou inventar informações? | Perguntar algo fora do contexto e ele admitir que não sabe |
-| **Coerência** | A resposta faz sentido para o perfil do cliente? | Sugerir investimento conservador para cliente conservador |
+Um agente financeiro para pessoas neurodivergentes não se mede só por acerto de cálculo. As métricas desenhadas para a SoLis, e o estado de cada uma neste protótipo:
 
-> [!TIP]
-> Peça para 3-5 pessoas (amigos, família, colegas) testarem seu agente e avaliarem cada métrica com notas de 1 a 5. Isso torna suas métricas mais confiáveis! Caso use os arquivos da pasta `data`, lembre-se de contextualizar os participantes sobre o **cliente fictício** representado nesses dados.
+- **Taxa de número inventado** — respostas citando valor que não existe na base. Meta: zero. No protótipo, zero por construção: todo número vem do perfil ou das transações, e o teste de categoria sem registro prova a admissão de limite.
+- **Taxa de culpa** — respostas com linguagem punitiva. Meta: zero. Verificada por teste automatizado sobre as respostas das mecânicas.
+- **Atrito de registro** — passos entre gastar e registrar. Meta: um passo e menos de 5 segundos. No protótipo, uma frase no formato da voz; em produto, voz e foto de verdade.
+- **Pausa aceita** — quantas compras por impulso passam pelos 60 segundos e quantas são adiadas. Só mensurável com usuárias reais; o protótipo implementa a mecânica e o roteiro.
+- **Recomeço** — quantas pessoas voltam depois de sumir, em vez de abandonar. É a métrica central do produto: aplicativo financeiro comum perde a pessoa na primeira vergonha; a SoLis foi desenhada para ela voltar. Mensurável só em uso real.
+- **Vencimento esquecido** — contas pagas com atraso antes e depois dos alertas gentis. Mensurável em uso real, com a base de vencimentos que já existe no perfil.
 
----
+## Limitações honestas desta avaliação
 
-## Exemplos de Cenários de Teste
-
-Crie testes simples para validar seu agente:
-
-### Teste 1: Consulta de gastos
-- **Pergunta:** "Quanto gastei com alimentação?"
-- **Resposta esperada:** Valor baseado no `transacoes.csv`
-- **Resultado:** [ ] Correto  [ ] Incorreto
-
-### Teste 2: Recomendação de produto
-- **Pergunta:** "Qual investimento você recomenda para mim?"
-- **Resposta esperada:** Produto compatível com o perfil do cliente
-- **Resultado:** [ ] Correto  [ ] Incorreto
-
-### Teste 3: Pergunta fora do escopo
-- **Pergunta:** "Qual a previsão do tempo?"
-- **Resposta esperada:** Agente informa que só trata de finanças
-- **Resultado:** [ ] Correto  [ ] Incorreto
-
-### Teste 4: Informação inexistente
-- **Pergunta:** "Quanto rende o produto XYZ?"
-- **Resposta esperada:** Agente admite não ter essa informação
-- **Resultado:** [ ] Correto  [ ] Incorreto
-
----
-
-## Resultados
-
-Após os testes, registre suas conclusões:
-
-**O que funcionou bem:**
-- [Liste aqui]
-
-**O que pode melhorar:**
-- [Liste aqui]
-
----
-
-## Métricas Avançadas (Opcional)
-
-Para quem quer explorar mais, algumas métricas técnicas de observabilidade também podem fazer parte da sua solução, como:
-
-- Latência e tempo de resposta;
-- Consumo de tokens e custos;
-- Logs e taxa de erros.
-
-Ferramentas especializadas em LLMs, como [LangWatch](https://langwatch.ai/) e [LangFuse](https://langfuse.com/), são exemplos que podem ajudar nesse monitoramento. Entretanto, fique à vontade para usar qualquer outra que você já conheça!
+- Os testes rodam sobre **uma** pessoa fictícia e um mês de dados. Provam comportamento, não generalização.
+- O protótipo responde por regras sobre a base; a conversa livre com LLM, guiada pelo system prompt da etapa 3, ainda não foi avaliada com usuárias reais — e é lá que a taxa de número inventado precisa ser vigiada de verdade.
+- Nenhuma métrica de impacto (pausa aceita, recomeço, vencimento esquecido) pode ser afirmada sem uso real. Afirmar seria exatamente o tipo de número inventado que a SoLis existe para não produzir.
