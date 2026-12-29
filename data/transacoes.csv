@@ -1,11 +1,25 @@
-data,descricao,categoria,valor,tipo
-2025-10-01,Salário,receita,5000.00,entrada
-2025-10-02,Aluguel,moradia,1200.00,saida
-2025-10-03,Supermercado,alimentacao,450.00,saida
-2025-10-05,Netflix,lazer,55.90,saida
-2025-10-07,Farmácia,saude,89.00,saida
-2025-10-10,Restaurante,alimentacao,120.00,saida
-2025-10-12,Uber,transporte,45.00,saida
-2025-10-15,Conta de Luz,moradia,180.00,saida
-2025-10-20,Academia,saude,99.00,saida
-2025-10-25,Combustível,transporte,250.00,saida
+data,hora,descricao,categoria,valor,tipo,origem_registro
+2026-12-05,09:12,Pagamento de cliente,receita,4200.00,entrada,manual
+2026-12-05,13:40,Almoço,alimentacao,38.00,saida,voz
+2026-12-06,10:05,Mercado,alimentacao,312.45,saida,foto_nota
+2026-12-06,23:48,Compra online — fone de ouvido,compras,249.90,saida,manual
+2026-12-07,08:30,Café,alimentacao,14.00,saida,voz
+2026-12-08,19:15,Farmácia,saude,67.80,saida,voz
+2026-12-09,22:37,Delivery de pizza,alimentacao,89.90,saida,manual
+2026-12-10,07:00,Aluguel,moradia,1100.00,saida,automatico
+2026-12-11,12:20,Almoço,alimentacao,35.00,saida,voz
+2026-12-12,23:15,Compra online — jogo,compras,179.99,saida,manual
+2026-12-13,15:45,Transporte por aplicativo,transporte,28.50,saida,voz
+2026-12-15,07:00,Internet,moradia,119.90,saida,automatico
+2026-12-16,20:10,Supermercado,alimentacao,198.30,saida,foto_nota
+2026-12-17,23:52,Compra online — roupa,compras,320.00,saida,manual
+2026-12-18,07:00,Conta de luz,moradia,172.40,saida,automatico
+2026-12-19,11:30,Farmácia,saude,45.00,saida,voz
+2026-12-20,07:00,Plano de saúde,saude,289.00,saida,automatico
+2026-12-21,13:05,Almoço,alimentacao,42.00,saida,voz
+2026-12-22,07:00,Streaming de música,lazer,21.90,saida,automatico
+2026-12-23,22:58,Delivery de hambúrguer,alimentacao,74.90,saida,manual
+2026-12-25,07:00,Streaming de vídeo,lazer,39.90,saida,automatico
+2026-12-26,16:20,Mercado,alimentacao,156.75,saida,foto_nota
+2026-12-27,23:41,Compra online — acessório de celular,compras,129.90,saida,manual
+2026-12-28,09:15,Café da manhã,alimentacao,22.00,saida,voz

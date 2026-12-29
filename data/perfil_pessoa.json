@@ -1,0 +1,36 @@
+{
+  "nome": "Marina (pessoa fictícia)",
+  "idade": 29,
+  "profissao": "Designer freelancer",
+  "renda_mensal_media": 4200.00,
+  "dia_do_salario": 5,
+  "saldo_atual": 1847.50,
+  "contexto_cognitivo": {
+    "neurodivergencia": "TDAH (contexto de desenho da agente, não diagnóstico)",
+    "gargalos": ["atrito para registrar gastos", "compras por impulso à noite", "esquecer vencimentos", "culpa ao abrir aplicativo financeiro"],
+    "preferencias": ["registro por voz", "mesma informação em vários formatos visuais", "linguagem simples, sem jargão bancário", "nenhum alerta vermelho punitivo"]
+  },
+  "modo_preferido": "companheiro",
+  "metas": [
+    {
+      "meta": "Reserva de emergência de 3 meses",
+      "valor_necessario": 9000.00,
+      "valor_guardado": 1350.00,
+      "prazo": "2027-06"
+    },
+    {
+      "meta": "Notebook novo para trabalhar",
+      "valor_necessario": 4500.00,
+      "valor_guardado": 600.00,
+      "prazo": "2027-03"
+    }
+  ],
+  "vencimentos_fixos": [
+    { "descricao": "Aluguel", "valor": 1100.00, "dia": 10 },
+    { "descricao": "Internet", "valor": 119.90, "dia": 15 },
+    { "descricao": "Conta de luz (média)", "valor": 165.00, "dia": 18 },
+    { "descricao": "Plano de saúde", "valor": 289.00, "dia": 20 },
+    { "descricao": "Streaming de música", "valor": 21.90, "dia": 22 },
+    { "descricao": "Streaming de vídeo", "valor": 39.90, "dia": 25 }
+  ]
+}
