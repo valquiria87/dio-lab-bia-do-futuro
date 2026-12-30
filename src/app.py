@@ -1,14 +1,15 @@
 """
 Interface da SoLis — Streamlit.
 
-Paleta pela psicologia das cores para finanças e acolhimento:
-verde-azulado profundo (confiança e crescimento), verde suave
-(progresso), lavanda (calma), dourado quente (valor), fundo creme
-(descanso visual). Nenhum vermelho punitivo. Tema claro forçado.
+Design: moderno, acolhedor e inteligente. Para pessoas com TDAH que são
+extremamente inteligentes e detalhistas — nada de visual infantil ou
+clínico. Acolhimento aqui é respeito cognitivo: hierarquia clara,
+tipografia elegante, densidade de informação adulta e a mesma
+informação em vários formatos, porque detalhe é força, não defeito.
 
-Estrutura pensada para cérebro neurodivergente: apresentação acolhedora,
-menu de ações claras, visão financeira em três gráficos elegantes e
-"Um momento com a SoLis" — uma pergunta reflexiva que muda a cada entrada.
+Paleta: verde-azulado profundo (confiança financeira), grafite quente
+(texto), lavanda contida (calma), dourado mínimo (valor), fundo
+off-white. Sem vermelho punitivo. Tema claro forçado.
 
 Rodar com: streamlit run src/app.py
 """
@@ -21,14 +22,14 @@ import streamlit as st
 from conversa import conversar
 from solis import SoLis, reais
 
-TEAL = "#14655A"
-TEAL_ESCURO = "#0E4A41"
-VERDE_SUAVE = "#7FB069"
-LAVANDA = "#B88BCB"
-DOURADO = "#D9A65B"
-CREME = "#FAF6EF"
-TEXTO = "#26332F"
-TEXTO_SUAVE = "#5A6B64"
+TEAL = "#0F5B50"
+TEAL_VIVO = "#17806E"
+GRAFITE = "#232B28"
+CINZA = "#66736D"
+LAVANDA = "#9B7EB8"
+DOURADO = "#C49A4C"
+FUNDO = "#F7F5F0"
+LINHA = "#E4DFD3"
 
 PERGUNTAS_DO_MOMENTO = [
     "Está pensando em fazer uma compra? Podemos refletir juntas antes de decidir — uma pausa consciente.",
@@ -45,46 +46,53 @@ st.set_page_config(page_title="SoLis", page_icon="☀️", layout="centered")
 st.markdown(
     f"""
     <style>
-    .stApp {{ background-color: {CREME}; color: {TEXTO}; }}
-    .stApp p, .stApp span, .stApp label, .stApp li {{ color: {TEXTO}; }}
-    h1, h2, h3 {{ color: {TEAL_ESCURO} !important; }}
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap');
+    .stApp {{ background-color: {FUNDO}; color: {GRAFITE}; font-family: 'Inter', sans-serif; }}
+    .stApp p, .stApp span, .stApp label, .stApp li {{ color: {GRAFITE}; }}
+    h1 {{ font-family: 'Fraunces', serif !important; color: {TEAL} !important;
+          font-size: 2.6rem !important; letter-spacing: -0.01em; }}
+    h2, h3 {{ color: {TEAL} !important; font-weight: 600 !important; }}
     [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {{
-        color: {TEXTO_SUAVE} !important;
+        color: {CINZA} !important;
+    }}
+    .apresentacao {{
+        border-left: 3px solid {DOURADO}; padding: 6px 0 6px 20px; margin: 14px 0 22px 0;
+        font-size: 1.12rem; line-height: 1.65; color: {GRAFITE};
     }}
     .cartao {{
-        background: white; border-radius: 16px; padding: 18px 20px;
-        border-left: 6px solid {TEAL};
-        box-shadow: 0 2px 10px rgba(20, 101, 90, 0.10);
-        margin-bottom: 12px;
+        background: white; border: 1px solid {LINHA}; border-radius: 14px;
+        padding: 18px 20px; margin-bottom: 12px;
     }}
-    .cartao .rotulo {{ color: {TEXTO_SUAVE}; font-size: 0.9rem; }}
-    .cartao .valor {{ color: {TEAL}; font-size: 1.8rem; font-weight: 700; }}
-    .acolhimento {{
-        background: linear-gradient(135deg, {LAVANDA}33, {DOURADO}33);
-        border-radius: 16px; padding: 18px 22px; margin: 12px 0;
-        color: #3D3654; font-size: 1.08rem; line-height: 1.55;
+    .cartao .rotulo {{
+        color: {CINZA}; font-size: 0.78rem; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase;
     }}
+    .cartao .valor {{ color: {TEAL}; font-size: 1.9rem; font-weight: 700; margin-top: 2px; }}
+    .cartao .detalhe {{ color: {CINZA}; font-size: 0.9rem; }}
     .momento {{
-        background: linear-gradient(135deg, {TEAL}14, {LAVANDA}26);
-        border: 1.5px solid {LAVANDA}66;
-        border-radius: 18px; padding: 20px 24px; margin: 16px 0;
-        color: #3D3654; font-size: 1.1rem; line-height: 1.6;
+        background: white; border: 1px solid {LINHA};
+        border-left: 3px solid {LAVANDA};
+        border-radius: 14px; padding: 20px 24px; margin: 18px 0;
+        font-size: 1.08rem; line-height: 1.65; color: {GRAFITE};
     }}
     .momento .titulo {{
-        color: {TEAL_ESCURO}; font-weight: 700; font-size: 0.95rem;
-        letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;
+        color: {LAVANDA}; font-weight: 700; font-size: 0.78rem;
+        letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;
     }}
     div.stButton > button {{
-        background-color: {TEAL}; color: white !important; border: none;
-        border-radius: 999px; padding: 0.6rem 1.4rem; font-weight: 600;
-        width: 100%;
+        background-color: white; color: {TEAL} !important;
+        border: 1.5px solid {TEAL}66; border-radius: 999px;
+        padding: 0.55rem 1.1rem; font-weight: 600; width: 100%;
+        transition: all 0.15s ease;
     }}
-    div.stButton > button:hover {{ background-color: {VERDE_SUAVE}; color: white !important; }}
+    div.stButton > button:hover {{
+        background-color: {TEAL}; color: white !important; border-color: {TEAL};
+    }}
     .stTextInput input, .stNumberInput input {{
-        background-color: white !important; color: {TEXTO} !important;
-        border: 1.5px solid {TEAL}55 !important; border-radius: 12px !important;
+        background-color: white !important; color: {GRAFITE} !important;
+        border: 1.5px solid {LINHA} !important; border-radius: 10px !important;
     }}
-    [data-testid="stAlert"] {{ border-radius: 14px; }}
+    [data-testid="stAlert"] {{ border-radius: 12px; }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -99,16 +107,14 @@ if "pergunta_do_momento" not in st.session_state:
 if "acao" not in st.session_state:
     st.session_state.acao = "Visão Financeira"
 
-# ----- apresentação -----
-st.title("☀️ SoLis")
+st.title("SoLis")
 st.markdown(
-    '<div class="acolhimento">Oi, eu sou a <b>SoLis</b>. Vamos cuidar do seu dinheiro '
+    '<div class="apresentacao">Oi, eu sou a <b>SoLis</b>. Vamos cuidar do seu dinheiro '
     "sem complicar. Você não precisa resolver tudo hoje — um passo de cada vez, "
     "no seu ritmo, sem culpa.</div>",
     unsafe_allow_html=True,
 )
 
-# ----- menu de ações -----
 st.subheader("O que vamos fazer hoje?")
 acoes = ["Registrar gasto", "Conversar", "Vencimentos", "Minhas Metas", "Visão Financeira"]
 colunas = st.columns(len(acoes))
@@ -119,7 +125,6 @@ for coluna, acao in zip(colunas, acoes):
 acao = st.session_state.acao
 st.divider()
 
-# ----- cada ação -----
 if acao == "Registrar gasto":
     st.subheader("Registrar gasto")
     st.caption("Do jeito que você falaria: 'almoço 35, farmácia 20'. Cinco segundos e pronto.")
@@ -153,7 +158,7 @@ elif acao == "Vencimentos":
             st.markdown(
                 f'<div class="cartao"><div class="rotulo">Dia {vencimento["dia"]}</div>'
                 f'<div class="valor">{reais(vencimento["valor"])}</div>'
-                f'<div class="rotulo">{vencimento["descricao"]}</div></div>',
+                f'<div class="detalhe">{vencimento["descricao"]}</div></div>',
                 unsafe_allow_html=True,
             )
     else:
@@ -167,12 +172,12 @@ elif acao == "Minhas Metas":
         st.markdown(
             f'<div class="cartao"><div class="rotulo">{meta["meta"]}</div>'
             f'<div class="valor">{reais(meta["valor_guardado"])}</div>'
-            f'<div class="rotulo">de {reais(meta["valor_necessario"])} · prazo {meta["prazo"]}</div></div>',
+            f'<div class="detalhe">de {reais(meta["valor_necessario"])} · prazo {meta["prazo"]}</div></div>',
             unsafe_allow_html=True,
         )
         st.progress(progresso, text=f"{progresso:.0%} do caminho — no seu ritmo, sem culpa.")
 
-else:  # Visão Financeira
+else:
     st.subheader("Sua Visão Financeira")
     meta = solis.perfil["metas"][0]
     progresso = meta["valor_guardado"] / meta["valor_necessario"]
@@ -187,12 +192,11 @@ else:  # Visão Financeira
         st.markdown(
             f'<div class="cartao"><div class="rotulo">{meta["meta"]}</div>'
             f'<div class="valor">{reais(meta["valor_guardado"])}</div>'
-            f'<div class="rotulo">de {reais(meta["valor_necessario"])}</div></div>',
+            f'<div class="detalhe">de {reais(meta["valor_necessario"])}</div></div>',
             unsafe_allow_html=True,
         )
     st.progress(progresso, text=f"Reserva: {progresso:.0%} do caminho — no seu ritmo, sem culpa.")
 
-    # Gráfico 1: gastos por categoria
     st.markdown("**Para onde o dinheiro foi em dezembro**")
     categorias = {}
     for transacao in solis.transacoes:
@@ -202,7 +206,6 @@ else:  # Visão Financeira
             )
     st.bar_chart({"Gasto (R$)": categorias}, color=TEAL, horizontal=True)
 
-    # Gráfico 2: compras online por hora — o padrão noturno
     st.markdown("**Compras online por hora do dia**")
     horas = {}
     for transacao in solis.transacoes:
@@ -212,7 +215,6 @@ else:  # Visão Financeira
     st.bar_chart({"Compras online (R$)": [horas.get(h, 0.0) for h in range(24)]}, color=LAVANDA)
     st.info(solis.alerta_padrao())
 
-    # Gráfico 3: saldo ao longo do mês
     st.markdown("**Como o saldo caminhou no mês**")
     saldo_corrente = 0.0
     caminho = []
@@ -220,32 +222,25 @@ else:  # Visão Financeira
         valor = float(transacao["valor"])
         saldo_corrente += valor if transacao["tipo"] == "entrada" else -valor
         caminho.append(round(saldo_corrente, 2))
-    st.line_chart({"Saldo (R$)": caminho}, color=VERDE_SUAVE)
+    st.line_chart({"Saldo (R$)": caminho}, color=TEAL_VIVO)
 
     st.subheader("Posso comprar isso?")
     valor = st.number_input("Valor da compra (R$)", min_value=0.0, step=10.0, value=320.0)
     col_pausa, col_pergunta = st.columns(2)
     with col_pausa:
-        if st.button("⏸️ Botão de Pausa (60s)"):
-            st.markdown(
-                f'<div class="acolhimento">{solis.pausa(valor, hoje)}</div>',
-                unsafe_allow_html=True,
-            )
+        if st.button("Botão de Pausa (60s)"):
+            st.info(solis.pausa(valor, hoje))
     with col_pergunta:
         if st.button("Perguntar à SoLis"):
             st.write(solis.posso_comprar(valor, hoje, hora=agora.hour))
 
-# ----- um momento com a SoLis -----
 st.markdown(
     '<div class="momento"><div class="titulo">Um momento com a SoLis</div>'
     f"{st.session_state.pergunta_do_momento}</div>",
     unsafe_allow_html=True,
 )
-if st.button("⏸️ Fazer uma pausa consciente"):
-    st.markdown(
-        f'<div class="acolhimento">{solis.pausa(0.0, hoje)}</div>',
-        unsafe_allow_html=True,
-    )
+if st.button("Fazer uma pausa consciente"):
+    st.info(solis.pausa(0.0, hoje))
 
 st.divider()
 st.caption(
