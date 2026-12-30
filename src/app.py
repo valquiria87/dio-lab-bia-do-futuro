@@ -17,6 +17,7 @@ from datetime import date, datetime
 
 import streamlit as st
 
+from conversa import conversar
 from solis import SoLis, reais
 
 TEAL = "#14655A"
@@ -131,6 +132,15 @@ st.subheader("Como você quer que eu fale com você?")
 modo = st.radio("Modo", ["Companheiro", "Coach"], horizontal=True)
 if st.button("Trocar modo"):
     st.write(solis.trocar_modo(modo.lower()))
+
+st.subheader("Conversar com a SoLis")
+st.caption("Pergunte do seu jeito. Número, só o que está nos seus registros.")
+mensagem = st.text_input("Sua mensagem", placeholder="como está meu mês?")
+if st.button("Enviar"):
+    if mensagem.strip():
+        st.write(conversar(solis, mensagem))
+    else:
+        st.warning("Escreve do seu jeito, uma frase basta.")
 
 st.divider()
 st.caption(
